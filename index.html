@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Delete Flow</title>
+
+<style>
+body{
+margin:0;
+background:#111;
+color:white;
+font-family:Arial;
+}
+
+.overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.popup{
+background:#1c1c1c;
+padding:25px;
+width:360px;
+border-radius:10px;
+text-align:center;
+transition:0.25s ease;
+}
+
+.popup.hide{
+transform:scale(0.8);
+opacity:0;
+}
+
+button{
+padding:10px 14px;
+margin:5px;
+border-radius:6px;
+cursor:pointer;
+color:white;
+}
+
+.b{background:#007bff;border:none;}
+.r{background:red;border:none;}
+.t{background:transparent;border:1px solid white;}
+
+input{
+width:80%;
+padding:8px;
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+<div id="app"></div>
+
+<script>
+
+let step = 1;
+let code = Math.floor(100000 + Math.random()*900000);
+
+function go(n){
+let p=document.querySelector(".popup");
+if(p){
+p.classList.add("hide");
+setTimeout(()=>{step=n;render();},250);
+}else{
+step=n;render();
+}
+}
+
+function render(){
+const app=document.getElementById("app");
+
+/* 1 */
+if(step===1){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Are you sure you would like to delete this?</div>
+<button class="r" onclick="go(2)">Delete</button>
+<button class="t">Nevermind</button>
+</div></div>`;
+}
+
+/* 2 */
+if(step===2){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Are you actually sure?</div>
+<button class="b" onclick="go(3)">Yes</button>
+<button class="t">No</button>
+</div></div>`;
+}
+
+/* 3 */
+if(step===3){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Type "Concrete" In the text box below if you are actually sure.</div>
+<input id="c">
+<button class="b" onclick="if(document.getElementById('c').value==='Concrete')go(4)">Submit</button>
+</div></div>`;
+}
+
+/* 4 */
+if(step===4){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Stop lying. Are you actually sure? Like actually sure?</div>
+<button class="b" onclick="go(5)">Yes.</button>
+<button class="t">Actually No</button>
+</div></div>`;
+}
+
+/* 5 */
+if(step===5){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Solve the equation if you are sure.<br><br>5 + 5(4x - 2)</div>
+<input id="m">
+<button class="b" onclick="if(document.getElementById('m').value.replace(/\\s/g,'')==='20x-5')go(6)">Submit</button>
+</div></div>`;
+}
+
+/* 6 */
+if(step===6){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Stop fooling around. Choose "Don't Delete" If you are actually, really sure you would like to delete this</div>
+<button class="r">Delete</button>
+<button class="t" onclick="go(7)">Don't Delete</button>
+</div></div>`;
+}
+
+/* 7 */
+if(step===7){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>ARE YOU ACTUALLY SURE?</div>
+<button class="b" onclick="go(8)">YES</button>
+<button class="t">NO</button>
+</div></div>`;
+}
+
+/* 8 */
+if(step===8){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Is it peer pressure? Don't get peer pressured into deleting this!</div>
+<button class="b" onclick="go(9)">No</button>
+<button class="t">Yes</button>
+</div></div>`;
+}
+
+/* 9 */
+if(step===9){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Cmon, you know you don't wanna delete this!</div>
+<button class="t">Yeah, you're right</button>
+<button class="b" onclick="go(10)">No I want to delete this</button>
+</div></div>`;
+}
+
+/* 10 */
+if(step===10){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Siht eteled ot tnaw uoy od</div>
+<button class="b" onclick="go(11)">Erus</button>
+<button class="r">Epon</button>
+</div></div>`;
+}
+
+/* 11 */
+if(step===11){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Wow. You seem determined to delete this.</div>
+<button class="b" onclick="go(12)">Yes, I am.</button>
+<button class="t">No, I'll give up now.</button>
+</div></div>`;
+}
+
+/* 12 */
+if(step===12){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Do you want to delete this?</div>
+<button class="t" onclick="go(13)">Delete.</button>
+<button class="r">Don't</button>
+</div></div>`;
+}
+
+/* 13 */
+if(step===13){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Later on you might regret it!</div>
+<button class="b">I might...</button>
+<button class="r" onclick="go(14)">I am sure I won't</button>
+</div></div>`;
+}
+
+/* 14 */
+if(step===14){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Type "Confirm Delete ${code}" To Delete</div>
+<input id="code">
+<button class="b" onclick="if(document.getElementById('code').value==='Confirm Delete '+code)go(15)">Submit</button>
+</div></div>`;
+}
+
+/* 15 */
+if(step===15){
+app.innerHTML=`
+<div class="overlay"><div class="popup">
+<div>Click on the right key to move on</div>
+
+<div style="display:flex;justify-content:center;gap:10px;margin-top:15px;">
+<img src="https://cdn.jsdelivr.net/gh/woodle87/keys@main/key.png"
+style="width:70px;cursor:pointer" onclick="wrongKey()">
+
+<img src="https://cdn.jsdelivr.net/gh/woodle87/keys@main/key.png"
+style="width:70px;cursor:pointer" onclick="wrongKey()">
+
+<img src="https://cdn.jsdelivr.net/gh/woodle87/keys@main/key.png"
+style="width:70px;cursor:pointer" onclick="correctKey()">
+
+</div>
+
+</div></div>`;
+}
+}
+
+/* FIXED KEY LOGIC */
+function wrongKey(){
+return; // does NOTHING now
+}
+
+function correctKey(){
+go(16);
+}
+
+/* keyboard override still valid */
+document.addEventListener("keydown",(e)=>{
+if(step===15 && e.key==="ArrowRight"){
+go(16);
+}
+});
+
+render();
+
+</script>
+</body>
+</html>
